@@ -1,0 +1,69 @@
+.header {
+  padding: 32px 32px 24px 32px;
+  background-color: transparent;
+  width: 100%;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0px; /* Reduced since tabs are gone */
+}
+
+.header-title-section {
+  margin-bottom: 0px;
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+
+.header-subtitle {
+  font-size: 14px;
+  color: var(--gray-500);
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--brand-solid);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover {
+  background-color: #C02C5E;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  background-color: var(--gray-50);
+  box-shadow: var(--shadow-sm);
+}

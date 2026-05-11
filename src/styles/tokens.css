@@ -1,0 +1,65 @@
+:root {
+  /* Colors - Grayscale */
+  --gray-25: #FCFCFD;
+  --gray-50: #FAFAFA;
+  --gray-100: #F5F5F5;
+  --gray-200: #E9EAEB;
+  --gray-300: #D5D7DA;
+  --gray-400: #A4A7AE;
+  --gray-500: #717680;
+  --gray-600: #535862;
+  --gray-700: #414651;
+  --gray-800: #252B37;
+  --gray-900: #181D27;
+
+  /* Colors - Brand (based on Primary/Alpha 70 rgba(225, 33, 89, 0.7)) */
+  --brand-solid: #E12159;
+  --brand-70: rgba(225, 33, 89, 0.7);
+  --brand-20: rgba(225, 33, 89, 0.2);
+  --brand-10: rgba(225, 33, 89, 0.1);
+  --brand-50: #F9F5FF; /* From Figma: Brand/50 */
+
+  /* Colors - Status */
+  --success-50: #ECFDF3;
+  --success-200: #ABEFC6;
+  --success-700: #067647;
+
+  --warning-50: #FFFAEB;
+  --warning-200: #FEDF89;
+  --warning-700: #B54708;
+
+  --blue-50: #EFF8FF;
+  --blue-200: #B2DDFF;
+  --blue-700: #175CD3;
+
+  --orange-50: #FEF6EE;
+  --orange-200: #F9DBAF;
+  --orange-700: #B93815;
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --display-md: 2.25rem;  /* 36px */
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  /* Shadows - Premium Multi-layered */
+  --shadow-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-sm: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-xl: 0px 20px 24px -4px rgba(16, 24, 40, 0.08), 0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-2xl: 0px 24px 48px -12px rgba(16, 24, 40, 0.18);
+  --shadow-3xl: 0px 32px 64px -12px rgba(16, 24, 40, 0.14);
+}

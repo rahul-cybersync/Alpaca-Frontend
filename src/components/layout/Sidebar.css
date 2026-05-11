@@ -1,0 +1,142 @@
+.sidebar {
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 0px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  margin-bottom: 40px;
+  min-height: 32px;
+}
+
+.sidebar.collapsed .sidebar-logo {
+  justify-content: center;
+  padding: 0;
+}
+
+.brand-logo {
+  height: 32px;
+}
+
+.logo-collapse-icon {
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.logo-collapse-icon:hover {
+  background-color: var(--gray-100);
+}
+
+.sidebar-heading {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  letter-spacing: 0.1em;
+  padding: 0 24px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  color: var(--gray-700);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.nav-link-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar.collapsed .nav-link-left {
+  gap: 0;
+  justify-content: center;
+}
+
+.nav-item.active {
+  background-color: var(--brand-50);
+}
+
+.nav-item.active .nav-link {
+  color: var(--gray-900);
+}
+
+.nav-item.active .nav-icon {
+  filter: brightness(0) saturate(100%) invert(32%) sepia(87%) saturate(2255%) hue-rotate(325deg) brightness(85%) contrast(98%);
+}
+
+.empty-circle-icon {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--gray-400);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.nav-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--gray-500);
+  flex-shrink: 0;
+}
+
+.nav-item svg {
+  color: var(--gray-400);
+}
+
+.bottom-nav .nav-link {
+  color: var(--gray-600);
+}
+
+.sidebar.collapsed .bottom-nav .nav-link {
+  flex-direction: column-reverse;
+  gap: 0;
+}

@@ -1,0 +1,17 @@
+/* Device list specific styles */
+.group-header-row td {
+  background-color: var(--gray-50);
+  border-top: 1px solid var(--gray-200);
+}
+
+.group-header-row:first-child td {
+  border-top: none;
+}
+
+.status-badge.status-active div {
+  background-color: var(--success-500);
+}
+
+.status-badge.status-expired div {
+  background-color: var(--gray-400);
+}
