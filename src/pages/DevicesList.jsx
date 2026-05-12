@@ -9,6 +9,7 @@ const DevicesList = () => {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState('all');
   const [collapsedGroups, setCollapsedGroups] = useState({});
 
   useEffect(() => {
@@ -36,10 +37,19 @@ const DevicesList = () => {
     }));
   };
 
-  const filteredDevices = devices.filter(d => 
-    d.machineName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    d.machineId.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const onlineDevicesCount = devices.filter(d => (new Date() - new Date(d.lastSeen)) / (1000 * 60 * 60) < 24).length;
+
+  const filteredDevices = devices.filter(d => {
+    const matchesSearch = d.machineName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          d.machineId.toLowerCase().includes(searchQuery.toLowerCase());
+    if (!matchesSearch) return false;
+
+    if (activeTab === 'online') {
+      return (new Date() - new Date(d.lastSeen)) / (1000 * 60 * 60) < 24;
+    }
+    
+    return true;
+  });
 
   const groupedData = users.map(user => {
     const userDevices = filteredDevices.filter(d => d.userId === user.id);
@@ -53,8 +63,8 @@ const DevicesList = () => {
 
   return (
     <>
-      <Header 
-        title="Hardware Devices" 
+      <Header
+        title="Devices"
         subtitle="Monitor and manage all registered kiosk hardware grouped by client."
       />
       <div className="page-container">
@@ -63,20 +73,26 @@ const DevicesList = () => {
             <div className="toolbar-left">
               <span className="table-title">Hardware Inventory</span>
               <div className="table-tabs">
-                <div className="table-tab active">
+                <div 
+                  className={`table-tab ${activeTab === 'all' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('all')}
+                >
                   All Devices <span className="tab-count">{devices.length}</span>
                 </div>
-                <div className="table-tab">
-                  Online <span className="tab-count">{devices.length}</span>
+                <div 
+                  className={`table-tab ${activeTab === 'online' ? 'active' : ''}`}
+                  onClick={() => setActiveTab('online')}
+                >
+                  Online <span className="tab-count">{onlineDevicesCount}</span>
                 </div>
               </div>
             </div>
             <div className="toolbar-right">
               <div className="search-input-container">
                 <Search size={16} />
-                <input 
-                  type="text" 
-                  placeholder="Search devices..." 
+                <input
+                  type="text"
+                  placeholder="Search devices..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -91,7 +107,7 @@ const DevicesList = () => {
               </div>
             </div>
           </div>
-          
+
           <div style={{ overflowX: 'auto' }}>
             <table className="data-table">
               <thead>
@@ -117,8 +133,8 @@ const DevicesList = () => {
                     const isCollapsed = collapsedGroups[group.id];
                     return (
                       <React.Fragment key={group.id}>
-                        <tr 
-                          className="group-header-row" 
+                        <tr
+                          className="group-header-row"
                           style={{ background: 'var(--gray-25)', cursor: 'pointer' }}
                           onClick={() => toggleGroup(group.id)}
                         >
@@ -134,8 +150,8 @@ const DevicesList = () => {
                                 <span style={{ fontWeight: 700, color: 'var(--gray-900)', fontSize: '13px' }}>{group.name}</span>
                                 <span style={{ color: 'var(--gray-500)', fontSize: '12px', marginLeft: '8px' }}>{group.devices.length} Devices</span>
                               </div>
-                              <Link 
-                                to={`/users/${group.id}`} 
+                              <Link
+                                to={`/users/${group.id}`}
                                 onClick={(e) => e.stopPropagation()}
                                 style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--brand-solid)', fontWeight: 600 }}
                               >

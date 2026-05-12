@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogIn } from 'lucide-react';
 import { adminApi } from '../services/api';
+import logoUrl from '../assets/icons/alpaca-logo.svg';
 import './Login.css';
 
 const Login = () => {
@@ -36,10 +37,10 @@ const Login = () => {
 
   return (
     <>
+
       <div className="login-header">
-        <div className="brand-logo">
-          <div className="logo-icon">A</div>
-          <h2>Alpaca Licensing</h2>
+        <div className="brand-logo" style={{ flexDirection: 'column' }}>
+          <img src={logoUrl} alt="Alpaca Logo" className="login-logo-img" />
         </div>
         <p className="login-subtitle">Welcome back, please login to your account.</p>
       </div>

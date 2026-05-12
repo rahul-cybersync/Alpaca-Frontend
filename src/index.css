@@ -58,6 +58,82 @@ ul {
   list-style: none;
 }
 
+/* Standardized Controls Size (40px Height) */
+.btn, .btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.btn:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible {
+  box-shadow: 0 0 0 3px var(--brand-10), var(--shadow-xs);
+  border-color: var(--brand-solid);
+}
+
+.btn-primary {
+  background-color: var(--brand-solid);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #C02C5E;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: var(--gray-700);
+  border: 1px solid var(--gray-300);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--gray-50);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Standardize Inputs & Selects to 40px */
+.form-group input, 
+.search-input-container input, 
+.items-per-page select,
+select.form-control,
+input.form-control {
+  height: 40px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-group input:focus-visible, 
+.search-input-container input:focus-visible, 
+.items-per-page select:focus-visible,
+select.form-control:focus-visible,
+input.form-control:focus-visible {
+  border-color: var(--brand-solid);
+  box-shadow: 0 0 0 3px var(--brand-10), var(--shadow-xs);
+}
+
 /* Utility Classes */
 .flex {
   display: flex;
