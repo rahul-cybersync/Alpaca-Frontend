@@ -10,7 +10,7 @@ const DevicesList = () => {
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all');
-  const [collapsedGroups, setCollapsedGroups] = useState({});
+  const [expandedGroups, setExpandedGroups] = useState({});
 
   useEffect(() => {
     const fetchData = async () => {
@@ -31,7 +31,7 @@ const DevicesList = () => {
   }, []);
 
   const toggleGroup = (userId) => {
-    setCollapsedGroups(prev => ({
+    setExpandedGroups(prev => ({
       ...prev,
       [userId]: !prev[userId]
     }));
@@ -130,7 +130,7 @@ const DevicesList = () => {
                   </tr>
                 ) : (
                   groupedData.map(group => {
-                    const isCollapsed = collapsedGroups[group.id];
+                    const isExpanded = expandedGroups[group.id];
                     return (
                       <React.Fragment key={group.id}>
                         <tr
@@ -139,7 +139,7 @@ const DevicesList = () => {
                           onClick={() => toggleGroup(group.id)}
                         >
                           <td style={{ textAlign: 'center' }}>
-                            {isCollapsed ? <ChevronRight size={16} color="var(--gray-400)" /> : <ChevronDown size={16} color="var(--gray-400)" />}
+                            {!isExpanded ? <ChevronRight size={16} color="var(--gray-400)" /> : <ChevronDown size={16} color="var(--gray-400)" />}
                           </td>
                           <td colSpan="6">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -160,7 +160,7 @@ const DevicesList = () => {
                             </div>
                           </td>
                         </tr>
-                        {!isCollapsed && group.devices.map(device => {
+                        {isExpanded && group.devices.map(device => {
                           const isOnline = (new Date() - new Date(device.lastSeen)) / (1000 * 60 * 60) < 24;
                           return (
                             <tr key={device.machineId}>

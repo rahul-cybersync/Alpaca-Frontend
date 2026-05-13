@@ -31,8 +31,8 @@ const CustomerPlan = () => {
 
   return (
     <>
-      <Header 
-        title="Subscription Plan" 
+      <Header
+        title="Subscription Plan"
         subtitle="Manage your billing cycle and view your service limits."
       />
       <div className="page-container">
@@ -61,9 +61,7 @@ const CustomerPlan = () => {
                   'Unlimited Offline Mode',
                   'Priority Technical Support',
                   'Advanced Remote Monitoring',
-                  'Custom Branding Options',
-                  'Daily Backup & Sync',
-                  'API Access for Analytics'
+                  'Custom Branding Options'
                 ].map((feat, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', color: 'var(--gray-600)' }}>
                     <CheckCircle2 size={16} color="#027A48" />
@@ -88,11 +86,11 @@ const CustomerPlan = () => {
                   <span style={{ fontWeight: 600 }}>{userData.deviceUsage.active} / {userData.deviceUsage.limit}</span>
                 </div>
                 <div style={{ height: '8px', background: 'var(--gray-100)', borderRadius: '4px', overflow: 'hidden' }}>
-                  <div 
-                    style={{ 
-                      width: `${(userData.deviceUsage.active / userData.deviceUsage.limit) * 100}%`, 
-                      height: '100%', 
-                      background: 'var(--brand-solid)' 
+                  <div
+                    style={{
+                      width: `${(userData.deviceUsage.active / userData.deviceUsage.limit) * 100}%`,
+                      height: '100%',
+                      background: 'var(--brand-solid)'
                     }}
                   ></div>
                 </div>

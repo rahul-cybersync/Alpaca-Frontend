@@ -81,7 +81,7 @@ import './Settings.css';
 const Settings = () => {
   const [activeCategory, setActiveCategory] = useState('Behavior');
   const [activeSubCategory, setActiveSubCategory] = useState('General');
-  const [expandedCategories, setExpandedCategories] = useState(['Behavior', 'Image Editor', 'Appearance', 'Prices', 'Ordering Photos', 'Additional Services']);
+  const [expandedCategories, setExpandedCategories] = useState([]);
 
   // Behavior > General State
   const [isLoggingEnabled, setIsLoggingEnabled] = useState(false);

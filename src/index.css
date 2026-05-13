@@ -71,6 +71,7 @@ ul {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  line-height: 1;
   box-sizing: border-box;
   outline: none;
 }
@@ -121,6 +122,7 @@ ul {
 select.form-control,
 input.form-control {
   height: 40px;
+  line-height: normal;
   box-sizing: border-box;
   outline: none;
 }
