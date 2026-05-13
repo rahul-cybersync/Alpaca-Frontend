@@ -19,12 +19,14 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
     { name: 'Licenses', path: '/licenses', icon: <KeyRound size={20} /> },
     { name: 'Devices', path: '/devices', icon: <MonitorSmartphone size={20} /> },
     { name: 'Releases', path: '/releases', icon: <Package size={20} /> },
+    { name: 'Settings', path: '/settings', icon: <Settings size={20} /> },
   ];
 
   const customerItems = [
     { name: 'Overview', path: '/customer', icon: <LayoutDashboard size={20} /> },
     { name: 'My Devices', path: '/customer/devices', icon: <MonitorSmartphone size={20} /> },
     { name: 'Subscription', path: '/customer/plan', icon: <CreditCard size={20} /> },
+    { name: 'Settings', path: '/settings', icon: <Settings size={20} /> },
   ];
 
   const navItems = userRole === 'admin' ? adminItems : customerItems;
@@ -69,12 +71,6 @@ const Sidebar = ({ isCollapsed, onToggle }) => {
       <div className="sidebar-bottom">
         <nav className="sidebar-nav">
           <ul className="nav-list bottom-nav">
-            <li className="nav-item">
-              <a href="#" className="nav-link">
-                {!isCollapsed && <span>Settings</span>}
-                <Settings size={20} />
-              </a>
-            </li>
             <li className="nav-item">
               <a href="#" className="nav-link">
                 {!isCollapsed && <span>Help</span>}

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { adminApi } from '../../services/api';
-import { Monitor, CreditCard, Clock, CheckCircle, AlertTriangle } from 'lucide-react';
+import { Monitor, CreditCard, Clock } from 'lucide-react';
 import Header from '../../components/layout/Header';
+import './CustomerDashboard.css';
 
 const CustomerDashboard = () => {
   const [userData, setUserData] = useState(null);
@@ -37,7 +38,7 @@ const CustomerDashboard = () => {
       />
       <div className="page-container">
         <div className="stats-grid">
-          <div className="stat-card">
+          <div className="stat-card-horizontal">
             <div className="stat-icon" style={{ background: 'var(--brand-10)', color: 'var(--brand-solid)' }}>
               <CreditCard size={24} />
             </div>
@@ -48,27 +49,25 @@ const CustomerDashboard = () => {
             </div>
           </div>
 
-          <div className="stat-card">
+          <div className="stat-card-horizontal">
             <div className="stat-icon" style={{ background: '#ECFDF3', color: '#027A48' }}>
               <Monitor size={24} />
             </div>
             <div className="stat-content">
               <span className="stat-label">Hardware Usage</span>
               <h3 className="stat-value">{userData.deviceUsage.active} / {userData.deviceUsage.limit}</h3>
-              <div className="usage-bar-container" style={{ width: '100%', height: '6px', background: 'var(--gray-100)', borderRadius: '3px', marginTop: '8px', overflow: 'hidden' }}>
+              <div className="usage-bar-container">
                 <div 
                   className="usage-bar" 
                   style={{ 
-                    width: `${(userData.deviceUsage.active / userData.deviceUsage.limit) * 100}%`, 
-                    height: '100%', 
-                    background: 'var(--brand-solid)' 
+                    width: `${(userData.deviceUsage.active / userData.deviceUsage.limit) * 100}%`
                   }}
                 ></div>
               </div>
             </div>
           </div>
 
-          <div className="stat-card">
+          <div className="stat-card-horizontal">
             <div className="stat-icon" style={{ background: '#FFFAEB', color: '#B54708' }}>
               <Clock size={24} />
             </div>

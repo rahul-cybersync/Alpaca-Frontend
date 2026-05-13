@@ -12,6 +12,8 @@ import DevicesList from './pages/DevicesList';
 import DeviceDetails from './pages/DeviceDetails';
 import ReleasesList from './pages/ReleasesList';
 import UserDetails from './pages/UserDetails';
+import Settings from './pages/Settings';
+
 
 // Customer Pages
 import CustomerDashboard from './pages/customer/CustomerDashboard';
@@ -61,6 +63,8 @@ function App() {
           <Route path="devices" element={<RequireAuth allowedRoles={['admin']}><DevicesList /></RequireAuth>} />
           <Route path="devices/:id" element={<RequireAuth allowedRoles={['admin']}><DeviceDetails /></RequireAuth>} />
           <Route path="releases" element={<RequireAuth allowedRoles={['admin']}><ReleasesList /></RequireAuth>} />
+          <Route path="settings" element={<RequireAuth><Settings /></RequireAuth>} />
+
 
           {/* Customer Routes */}
           <Route path="customer" element={<RequireAuth allowedRoles={['customer']}><CustomerDashboard /></RequireAuth>} />

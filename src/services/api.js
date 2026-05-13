@@ -33,12 +33,12 @@ const MOCK_USERS = [
 ];
 
 let MOCK_DEVICES = [
-  { machineId: 'M-ABC-123', userId: '1', machineName: 'Kiosk North Wing', registeredAt: '2026-02-15T08:00:00Z', lastSeen: new Date().toISOString(), macAddress: '00:1A:2B:3C:4D:5E' },
-  { machineId: 'M-XYZ-987', userId: '1', machineName: 'Kiosk South Wing', registeredAt: '2026-03-20T10:30:00Z', lastSeen: '2026-05-10T12:00:00Z', macAddress: '00:1A:2B:3C:4D:5F' },
-  { machineId: 'M-DEF-456', userId: '1', machineName: 'Kiosk Lobby', registeredAt: '2026-04-01T09:15:00Z', lastSeen: new Date(Date.now() - 3600000).toISOString(), macAddress: '00:1A:2B:3C:4D:60' },
-  { machineId: 'M-GHI-789', userId: '2', machineName: 'Retail Store A - POS', registeredAt: '2025-11-10T14:20:00Z', lastSeen: new Date(Date.now() - 100000).toISOString(), macAddress: 'A1:B2:C3:D4:E5:F6' },
-  { machineId: 'M-JKL-012', userId: '2', machineName: 'Retail Store B - POS', registeredAt: '2025-11-12T10:00:00Z', lastSeen: '2026-04-20T08:00:00Z', macAddress: 'A1:B2:C3:D4:E5:F7' },
-  { machineId: 'M-MNO-345', userId: '3', machineName: 'HQ Reception', registeredAt: '2024-08-05T08:45:00Z', lastSeen: new Date().toISOString(), macAddress: 'BB:CC:DD:EE:FF:11' }
+  { machineId: 'M-ABC-123', userId: '1', machineName: 'Kiosk North Wing', registeredAt: '2026-02-15T08:00:00Z', lastSeen: new Date().toISOString(), macAddress: '00:1A:2B:3C:4D:5E', isActive: true },
+  { machineId: 'M-XYZ-987', userId: '1', machineName: 'Kiosk South Wing', registeredAt: '2026-03-20T10:30:00Z', lastSeen: '2026-05-10T12:00:00Z', macAddress: '00:1A:2B:3C:4D:5F', isActive: true },
+  { machineId: 'M-DEF-456', userId: '1', machineName: 'Kiosk Lobby', registeredAt: '2026-04-01T09:15:00Z', lastSeen: new Date(Date.now() - 3600000).toISOString(), macAddress: '00:1A:2B:3C:4D:60', isActive: true },
+  { machineId: 'M-GHI-789', userId: '2', machineName: 'Retail Store A - POS', registeredAt: '2025-11-10T14:20:00Z', lastSeen: new Date(Date.now() - 100000).toISOString(), macAddress: 'A1:B2:C3:D4:E5:F6', isActive: true },
+  { machineId: 'M-JKL-012', userId: '2', machineName: 'Retail Store B - POS', registeredAt: '2025-11-12T10:00:00Z', lastSeen: '2026-04-20T08:00:00Z', macAddress: 'A1:B2:C3:D4:E5:F7', isActive: true },
+  { machineId: 'M-MNO-345', userId: '3', machineName: 'HQ Reception', registeredAt: '2024-08-05T08:45:00Z', lastSeen: new Date().toISOString(), macAddress: 'BB:CC:DD:EE:FF:11', isActive: true }
 ];
 
 const MOCK_STATS = {
@@ -103,7 +103,7 @@ export const adminApi = {
   
   addDevice: async (deviceData) => new Promise(resolve => {
     setTimeout(() => {
-      const newDevice = { ...deviceData, registeredAt: new Date().toISOString(), lastSeen: new Date().toISOString() };
+      const newDevice = { ...deviceData, registeredAt: new Date().toISOString(), lastSeen: new Date().toISOString(), isActive: true };
       MOCK_DEVICES = [...MOCK_DEVICES, newDevice];
       resolve(newDevice);
     }, 800);
@@ -114,6 +114,15 @@ export const adminApi = {
       MOCK_DEVICES = MOCK_DEVICES.filter(d => d.machineId !== machineId);
       resolve({ success: true });
     }, 800);
+  }),
+
+  toggleDeviceStatus: async (machineId) => new Promise(resolve => {
+    setTimeout(() => {
+      MOCK_DEVICES = MOCK_DEVICES.map(d => 
+        d.machineId === machineId ? { ...d, isActive: !d.isActive } : d
+      );
+      resolve({ success: true });
+    }, 500);
   }),
   
   getReleases: async () => new Promise(resolve => setTimeout(() => resolve({ data: MOCK_RELEASES, pagination: { page: 1, pageSize: 20, totalItems: 2, totalPages: 1 } }), 500)),

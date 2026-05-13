@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { adminApi } from '../../services/api';
-import { Monitor, Plus, Trash2, Search, Filter, ArrowUpDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Monitor, Plus, Trash2, Search, X, Power, AlertTriangle } from 'lucide-react';
 import Header from '../../components/layout/Header';
+import './CustomerDevices.css';
 
 const CustomerDevices = () => {
   const [devices, setDevices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
+  const [confirmModal, setConfirmModal] = useState({ show: false, device: null, action: '' });
   const [newDevice, setNewDevice] = useState({ machineName: '', machineId: '', macAddress: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -54,6 +56,28 @@ const CustomerDevices = () => {
       } catch (err) {
         alert('Failed to remove device');
       }
+    }
+  };
+
+  const handleToggleStatus = (device) => {
+    setConfirmModal({
+      show: true,
+      device,
+      action: device.isActive ? 'deactivate' : 'activate'
+    });
+  };
+
+  const handleConfirmToggle = async () => {
+    const { device, action } = confirmModal;
+    setIsSubmitting(true);
+    try {
+      await adminApi.toggleDeviceStatus(device.machineId);
+      setConfirmModal({ show: false, device: null, action: '' });
+      fetchDevices();
+    } catch (err) {
+      alert(`Failed to ${action} device`);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -120,28 +144,44 @@ const CustomerDevices = () => {
                       <tr key={device.machineId}>
                         <td>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                            <Monitor size={18} color="var(--gray-400)" />
-                            <span style={{ fontWeight: 600, color: 'var(--gray-900)' }}>{device.machineName}</span>
+                            <Monitor size={18} color={device.isActive ? "var(--brand-solid)" : "var(--gray-400)"} style={{ opacity: device.isActive ? 1 : 0.5 }} />
+                            <span style={{ fontWeight: 600, color: device.isActive ? 'var(--gray-900)' : 'var(--gray-500)' }}>{device.machineName}</span>
                           </div>
                         </td>
                         <td style={{ fontSize: '12px', color: 'var(--gray-500)', fontFamily: 'monospace' }}>{device.machineId}</td>
                         <td style={{ fontSize: '12px', color: 'var(--gray-500)', fontFamily: 'monospace' }}>{device.macAddress}</td>
                         <td>
-                          <span className={`status-badge status-${isOnline ? 'active' : 'expired'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                            <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'currentColor' }}></div>
-                            {isOnline ? 'Online' : 'Offline'}
-                          </span>
+                          {!device.isActive ? (
+                            <span className="status-badge status-expired" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'var(--gray-100)', color: 'var(--gray-600)' }}>
+                              <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'currentColor' }}></div>
+                              Deactivated
+                            </span>
+                          ) : (
+                            <span className={`status-badge status-${isOnline ? 'active' : 'expired'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'currentColor' }}></div>
+                              {isOnline ? 'Online' : 'Offline'}
+                            </span>
+                          )}
                         </td>
                         <td style={{ fontSize: '12px' }}>{new Date(device.lastSeen).toLocaleString()}</td>
                         <td style={{ textAlign: 'right' }}>
-                          <button 
-                            className="icon-btn" 
-                            style={{ color: '#F04438' }}
-                            title="Remove Device"
-                            onClick={() => handleRemoveDevice(device.machineId)}
-                          >
-                            <Trash2 size={18} />
-                          </button>
+                          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '12px' }}>
+                            <button 
+                              className={`action-btn-toggle ${device.isActive ? 'deactivate' : 'activate'}`}
+                              onClick={() => handleToggleStatus(device)}
+                            >
+                              <Power size={14} />
+                              {device.isActive ? 'Deactivate' : 'Activate'}
+                            </button>
+                            <button 
+                              className="icon-btn" 
+                              style={{ color: '#F04438' }}
+                              title="Remove Device"
+                              onClick={() => handleRemoveDevice(device.machineId)}
+                            >
+                              <Trash2 size={18} />
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     );
@@ -207,6 +247,60 @@ const CustomerDevices = () => {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {confirmModal.show && (
+        <div className="modal-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+          <div className="modal-content" style={{ background: 'white', borderRadius: '12px', width: '100%', maxWidth: '400px', boxShadow: 'var(--shadow-xl)', overflow: 'hidden' }}>
+            <div style={{ padding: '24px', textAlign: 'center' }}>
+              <div style={{ 
+                width: '48px', 
+                height: '48px', 
+                borderRadius: '24px', 
+                background: confirmModal.action === 'deactivate' ? '#FEF3F2' : '#ECFDF3', 
+                color: confirmModal.action === 'deactivate' ? '#D92D20' : '#039855',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 16px'
+              }}>
+                <AlertTriangle size={24} />
+              </div>
+              <h3 style={{ margin: '0 0 8px', fontSize: '18px', fontWeight: 600, color: 'var(--gray-900)' }}>
+                {confirmModal.action === 'deactivate' ? 'Deactivate Device?' : 'Activate Device?'}
+              </h3>
+              <p style={{ margin: 0, fontSize: '14px', color: 'var(--gray-500)', lineHeight: '1.5' }}>
+                {confirmModal.action === 'deactivate' 
+                  ? `Are you sure you want to deactivate "${confirmModal.device.machineName}"? Once deactivated, it will stop communicating with the server and the kiosk software will remain unavailable until it is reactivated.`
+                  : `Are you sure you want to activate "${confirmModal.device.machineName}"? It will resume its normal kiosk operations.`}
+              </p>
+            </div>
+            <div style={{ padding: '16px 24px', background: 'var(--gray-50)', display: 'flex', gap: '12px' }}>
+              <button 
+                onClick={() => setConfirmModal({ show: false, device: null, action: '' })} 
+                className="btn btn-secondary" 
+                style={{ flex: 1 }}
+                disabled={isSubmitting}
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={handleConfirmToggle} 
+                className="btn" 
+                style={{ 
+                  flex: 1, 
+                  background: confirmModal.action === 'deactivate' ? '#D92D20' : '#039855',
+                  color: 'white',
+                  border: 'none',
+                  fontWeight: 600
+                }}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Processing...' : `Yes, ${confirmModal.action.charAt(0).toUpperCase() + confirmModal.action.slice(1)}`}
+              </button>
+            </div>
           </div>
         </div>
       )}

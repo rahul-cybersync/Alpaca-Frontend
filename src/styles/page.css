@@ -39,9 +39,10 @@
 }
 
 .toolbar-left {
-  display: flex;
-  align-items: center;
+  display: flex !important;
+  align-items: center !important;
   gap: 24px;
+  height: 40px !important;
 }
 
 .table-title {
@@ -96,37 +97,46 @@
 }
 
 .toolbar-right {
-  display: flex;
-  align-items: center;
+  display: flex !important;
+  align-items: center !important;
   gap: 12px;
   flex: 1;
   justify-content: flex-end;
+  height: 40px !important;
 }
 
 /* Search Input */
 .search-input-container {
-  display: flex;
-  align-items: center;
+  display: flex !important;
+  align-items: center !important;
   position: relative;
   width: 100%;
   max-width: 240px;
+  height: 40px !important;
+  margin: 0 !important;
 }
 
 .search-input-container svg {
   position: absolute;
   left: 12px;
   color: var(--gray-400);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .search-input-container input {
   width: 100%;
-  padding: 8px 12px 8px 36px;
+  height: 40px !important;
+  padding: 0 12px 0 36px !important;
   border: 1px solid var(--gray-300);
   border-radius: 8px;
   font-size: 14px;
   outline: none;
   transition: all 0.2s;
   box-shadow: var(--shadow-xs);
+  display: block;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 
 .search-input-container input:focus {
@@ -136,8 +146,17 @@
 
 /* Buttons Group */
 .table-actions {
-  display: flex;
+  display: flex !important;
+  align-items: center !important;
   gap: 8px;
+  height: 40px !important;
+  margin: 0 !important;
+}
+
+.table-actions .btn {
+  height: 40px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 
 /* Table Body */
